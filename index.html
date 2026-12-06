@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plata Gift</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0e1512;--s1:#17201b;--s2:#1f2b25;--line:#26332c;--text:#f2f5f3;--muted:#8b9a92;--acc:#f4b83a;--on:#1a1300;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f5f2;--s1:#fff;--s2:#e6ede8;--line:#d5ded8;--text:#14201a;--muted:#5d6e64;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0e1512;--s1:#17201b;--s2:#1f2b25;--line:#26332c;--text:#f2f5f3;--muted:#8b9a92;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Roboto,sans-serif;max-width:520px;margin:0 auto;min-height:100vh;padding:0 16px 84px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hd{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+.av{width:42px;height:42px;border-radius:50%;background:#2b3d33;display:grid;place-items:center;font-weight:800}
+.hd b{display:block;font-size:17px}.hd span{color:var(--muted);font-size:13px}
+h2{margin:14px 0 2px;font-size:26px}.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.bal{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;margin:8px 0 6px}
+.bal small{color:var(--muted)}.bal .n{font-size:38px;font-weight:800;margin:2px 0 12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:12px;padding:14px;font-weight:800;background:var(--s2)}
+.btn.p{background:var(--acc);color:var(--on)}.btn:disabled{opacity:.5}
+.list{display:flex;flex-direction:column;gap:8px}
+.cs{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:10px 12px;width:100%;text-align:left}
+.cs:active{transform:scale(.98)}
+.hc{flex-direction:column;align-items:stretch;gap:8px;text-align:left}
+.hc .ic{width:100%;height:92px;font-size:42px}
+.hc .nm{flex:none}
+.hc .pill{align-self:flex-start;padding:4px 10px}
+.ic{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;font-size:26px;flex:none;background:var(--c)}
+.cs .nm{flex:1;font-weight:700;font-size:16px}
+.pill{background:var(--s2);border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.pill i{color:var(--acc);font-style:normal}
+.back{background:none;border:0;color:var(--muted);padding:14px 0 8px;font-size:15px}
+.ban{height:150px;border-radius:18px;display:grid;place-items:center;font-size:72px;background:var(--c);margin:6px 0 12px}
+.ttl{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ttl h2{margin:0;font-size:24px}
+.inside{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin-top:6px}
+.inside div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.inside div:last-child{border:0}
+.inside em{font-style:normal;color:var(--muted)}.inside em i{color:var(--acc);font-style:normal}
+h3{margin:18px 0 4px;font-size:18px}
+.res{text-align:center;font-weight:800;font-size:18px;min-height:30px;margin:12px 0 0}
+.note{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:14px;margin:12px 0}
+input{width:100%;background:var(--s1);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:15px;font-size:18px;font-weight:700}
+label{color:var(--muted);font-size:14px;display:block;margin:14px 0 6px}
+.chips{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--muted);font-size:14px}
+.chip{border:0;border-radius:999px;background:var(--s2);padding:8px 16px;font-weight:700}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{background:none;border:0;padding:17px 4px;color:var(--muted);font-size:14px}
+nav button.on{color:var(--acc);font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--s2);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9;max-width:90%;text-align:center}
+.spin{animation:p .18s linear infinite}@keyframes p{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="hd"><div class="av">P</div><div><b>Plata Gift</b><span>Мини-приложение</span></div></div>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div class="toast" id="t"></div>
+<script>
+// [иконка, название, ценность ⭐, вес шанса]
+const CASES=[
+{id:"vip",name:"VIP",ico:"👑",price:5000,c:"#4a2f6b",items:[["🪙","Жетон",1200,30],["💼","Чемодан",2500,26],["🏍","Мотоцикл",4000,16],["🏎","Спорткар",5500,12],["🛥","Яхта",8500,8],["✈️","Джет",14000,5],["🏝","Остров",22000,2],["🏰","Замок",35000,1]]},
+{id:"gold",name:"GOLD",ico:"🥇",price:3500,c:"#6a5217",items:[["🥈","Слиток",800,30],["🥇","Золото",1500,26],["📿","Колье",2500,16],["⌚","Часы Gold",3500,12],["🏆","Кубок",5200,8],["💎","Бриллиант",8000,5],["🦁","Лев",12000,2],["👑","Корона Gold",20000,1]]},
+{id:"silver",name:"SILVER",ico:"🥈",price:1500,c:"#4a5160",items:[["🪙","Монета",300,30],["🥈","Слиток",600,26],["🔗","Цепь",1000,16],["⌚","Часы",1500,12],["💍","Кольцо",2200,8],["💎","Бриллиант",3500,5],["🏆","Кубок",5000,2],["👑","Корона",9000,1]]},
+{id:"winter",name:"Зимний кейс",ico:"❄️",price:25,c:"#274a6b",items:[["❄️","Снежинка",5,30],["🧤","Варежки",10,24],["🧣","Шарф",15,16],["⛄","Снеговик",25,12],["🎿","Лыжи",40,9],["🛷","Сани",60,5],["🧊","Кристалл",100,3],["🏔","Корона зимы",250,1]]},
+{id:"summer",name:"Летний кейс",ico:"☀️",price:25,c:"#6a5217",items:[["🍉","Арбуз",5,30],["🕶","Очки",10,24],["🩴","Шлёпанцы",15,16],["🍦","Мороженое",25,12],["🏄","Сёрфборд",40,9],["🌴","Пальма",60,5],["🐚","Жемчужина",100,3],["🌞","Золотое солнце",250,1]]},
+{id:"windy",name:"Ветреный кейс",ico:"🌬",price:25,c:"#1f5a54",items:[["🍃","Лист",5,30],["🪁","Змей",10,24],["🎐","Колокольчик",15,16],["🌬","Порыв ветра",25,12],["⛵","Парусник",40,9],["🌀","Вихрь",60,5],["🌪","Торнадо",100,3],["🌈","Радуга",250,1]]},
+{id:"school",name:"Школьный кейс",ico:"🎒",price:15,c:"#6b2f46",items:[["✏️","Карандаш",3,30],["📏","Линейка",6,24],["📓","Тетрадь",10,16],["🎒","Рюкзак",15,12],["🧮","Калькулятор",25,9],["🔬","Микроскоп",40,5],["🏅","Медаль",70,3],["🎓","Диплом",150,1]]}
+];
+const MIN_W=250;
+const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.ready){tg.ready();tg.expand()}
+let bal=6000,inv=[],reqs=[],tab="cases",open=null,busy=false,list=false;   // ДЕМО-данные
+const $=id=>document.getElementById(id);
+const toast=m=>{const e=$("t");e.textContent=m;e.style.display="block";setTimeout(()=>e.style.display="none",2400)};
+const pick=c=>{const t=c.items.reduce((s,i)=>s+i[3],0);let r=Math.random()*t;for(const i of c.items)if((r-=i[3])<0)return i;return c.items[0]};
+
+function nav(){
+  $("nav").innerHTML=[["cases","Кейсы"],["games","Игры"],["inv","Инвентарь"],["prof","Профиль"]]
+   .map(([k,n])=>`<button class="${tab===k?"on":""}" onclick="go('${k}')">${n}</button>`).join("")}
+function go(k){if(busy)return;tab=k;open=null;list=false;draw()}
+
+function draw(){
+  nav();let h="";
+  if(tab==="cases"&&!open&&!list){
+    const hc=c=>`<button class="cs hc" style="--c:${c.c}" onclick="openCase('${c.id}')"><span class="ic">${c.ico}</span><span class="nm">${c.name.replace(' кейс','')}</span><span class="pill"><i>★</i> ${c.price}</span></button>`;
+    h=`<div class="bal"><small>Баланс</small><div class="n">${bal} <span style="color:var(--acc)">★</span></div>
+    <div class="row2"><button class="btn p" onclick="toast('Пополнение пойдёт через оплату бота (XTR)')">Пополнить</button><button class="btn" onclick="wd()">Вывести</button></div></div>
+    <div class="ttl" style="margin-top:18px"><h2 style="font-size:20px">Кейсы</h2><button class="back" style="padding:0" onclick="list=true;draw()">Все</button></div>
+    <div class="row2">${hc(CASES[3])+hc(CASES[4])}</div>
+    <div class="cs" style="margin-top:12px"><span class="nm">Мини-игры<br><small style="color:var(--muted);font-weight:400">Колесо, Мины</small></span><button class="btn p" style="padding:9px 18px" onclick="go('games')">Играть</button></div>`;
+  }else if(tab==="cases"&&!open){
+    h=`<button class="back" onclick="go('cases')">← Назад</button><h2>Кейсы</h2><p class="sub">От дорогих к дешёвым · баланс ${bal} ⭐</p><div class="list">`+
+      CASES.map(c=>`<button class="cs" style="--c:${c.c}" onclick="openCase('${c.id}')"><span class="ic">${c.ico}</span><span class="nm">${c.name}</span><span class="pill"><i>★</i> ${c.price}</span></button>`).join("")+`</div>`;
+  }else if(tab==="cases"){
+    const c=open;
+    h=`<button class="back" onclick="go('cases')">← Назад</button><div class="ban" id="ban" style="--c:${c.c}">${c.ico}</div>
+    <div class="ttl"><h2>${c.name}</h2><span class="pill"><i>★</i> ${c.price}</span></div>
+    <button class="btn p" style="width:100%" id="go" onclick="roll()">Открыть за ${c.price}</button>
+    <div class="res" id="res"></div><h3>Что внутри</h3>
+    <div class="inside">${c.items.map(i=>`<div><span>${i[0]} ${i[1]}</span><em>${i[2]} <i>★</i></em></div>`).join("")}</div>`;
+  }else if(tab==="games"){
+    h=`<h2>Игры</h2><p class="sub">Колесо и Мины появятся здесь</p><div class="note">Скоро. Игры подключим после кейсов.</div>`;
+  }else if(tab==="inv"){
+    h=`<h2>Инвентарь</h2><p class="sub">Выпавшие предметы</p>`+(inv.length?`<div class="inside">${inv.map(i=>`<div><span>${i[0]} ${i[1]}</span><em>${i[2]} <i>★</i></em></div>`).join("")}</div>`:`<div class="note">Пока пусто. Откройте первый кейс.</div>`);
+  }else if(tab==="prof"){
+    h=`<h2>Профиль</h2><div class="bal"><small>Баланс</small><div class="n">${bal} <span style="color:var(--acc)">★</span></div>
+    <div class="row2"><button class="btn p" onclick="toast('Пополнение пойдёт через оплату бота (XTR)')">Пополнить</button><button class="btn" onclick="wd()">Вывести</button></div></div>`;
+  }
+  $("v").innerHTML=h}
+
+function openCase(id){open=CASES.find(c=>c.id===id);draw()}
+function roll(){
+  const c=open;if(busy)return;
+  if(bal<c.price){toast("Не хватает звёзд. Пополните баланс");return}
+  busy=true;bal-=c.price;$("go").disabled=true;$("res").textContent="";
+  const b=$("ban");b.classList.add("spin");
+  const w=pick(c),iv=setInterval(()=>{b.textContent=c.items[Math.floor(Math.random()*c.items.length)][0]},90);
+  setTimeout(()=>{clearInterval(iv);b.classList.remove("spin");b.textContent=w[0];
+    bal+=w[2];inv.unshift(w);busy=false;$("go").disabled=false;$("go").textContent="Открыть ещё раз за "+c.price;
+    $("res").textContent=`Выпало: ${w[1]} (${w[2]} ★)`;
+    if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred("success")},1800)}
+
+function wd(){
+  $("v").innerHTML=`<button class="back" onclick="go('prof')">← Назад</button><h2>Вывод звёзд</h2>
+  <div class="bal"><small>Доступно</small><div class="n" style="margin:2px 0 0">${bal} <span style="color:var(--acc)">★</span></div></div>
+  <label for="amt">Сумма вывода</label><input id="amt" type="number" inputmode="numeric" value="${MIN_W}" oninput="$('wb').textContent='Вывести '+(this.value||0)">
+  <div class="chips">${[250,500,1000].map(n=>`<button class="chip" onclick="amt.value=${n};wb.textContent='Вывести ${n}'">${n}</button>`).join("")}<span>Минимум ${MIN_W}</span></div>
+  <div class="note">Заявка уходит администратору. После выплаты в чат бота придёт квитанция с ID операции.</div>
+  <button class="btn p" style="width:100%" id="wb" onclick="sendW()">Вывести ${MIN_W}</button>
+  <p class="sub" style="text-align:center;margin-top:12px" id="rq">${reqs.length?reqs.map(r=>"Заявка на "+r+" ★ отправлена").join("<br>"):"Заявок пока нет"}</p>`}
+function sendW(){
+  const n=parseInt($("amt").value,10);
+  if(!(n>=MIN_W)){toast("Минимум "+MIN_W+" ⭐");return}
+  if(n>bal){toast("Недостаточно звёзд");return}
+  bal-=n;reqs.push(n);toast("Заявка отправлена администратору");wd()}
+draw();
+</script>
+</body>
+</html>
